@@ -1,0 +1,26 @@
+{
+  "name": "odin-todos",
+  "version": "1.0.0",
+  "description": "Create To-do items and organize them in different projects.",
+  "keywords": [
+    "HTML",
+    "JavaScript",
+    "CSS",
+    "Webpack"
+  ],
+  "homepage": "https://github.com/matecg/odin-todos#readme",
+  "bugs": {
+    "url": "https://github.com/matecg/odin-todos/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/matecg/odin-todos.git"
+  },
+  "license": "MIT",
+  "author": "matecg",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
