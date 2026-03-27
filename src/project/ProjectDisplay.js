@@ -1,7 +1,7 @@
 import { createWithStyle } from "../utils.js";
-import { TodoDom } from "../todo/todoDOM.js";
+import { TodoDisplay } from "../todo/TodoDisplay.js";
 
-export function ProjectsDom(projects) {
+export function ProjectDisplay(projects) {
     const parent = document.createElement('div');
     projects.forEach(prj => {
         const div = document.createElement('div');
@@ -15,7 +15,7 @@ export function ProjectsDom(projects) {
             todosContainer.appendChild(emptyPara);
         } else {
             prj.todos.forEach(td => {
-                todosContainer.appendChild(TodoDom(td));
+                todosContainer.appendChild(TodoDisplay(td));
             });
         }
         const addTodoBtn = createWithStyle('button', {text: "Add Todo"});
