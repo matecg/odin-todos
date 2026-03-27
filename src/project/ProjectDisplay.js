@@ -1,7 +1,7 @@
 import { createWithStyle } from "../utils.js";
 import { TodoDisplay } from "../todo/TodoDisplay.js";
 
-export function ProjectDisplay(projects) {
+export default function ProjectDisplay(projects) {
     const parent = document.createElement('div');
     projects.forEach(prj => {
         const div = document.createElement('div');
