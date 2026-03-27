@@ -1,4 +1,4 @@
-import { createWithStyle } from "../utils";
+import { createWithStyle } from "../utils.js";
 
 export function TodoDom(todo) {
     const container = document.createElement('div');

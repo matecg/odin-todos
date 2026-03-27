@@ -5,7 +5,7 @@ export default class Todo {
         this._id = crypto.randomUUID();
         this._title = title;
         this.description = description;
-        this._createdAt = new Date.now();
+        this._createdAt = Date.now();
         this.dueDate = dueDate;
         this._priority = priorityNames[priority];
         this._done = false;

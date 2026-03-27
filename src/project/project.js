@@ -1,13 +1,6 @@
-import Todo from "../todo.js";
+import Todo from "../todo/todo.js";
+import { getRandomHexColor } from "../utils.js";
 
-function getRandomHexColor() {
-    const hex = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'];
-    let output = "#";
-    for (let i = 0; i < 7; i++) {
-        output += hex[Math.floor(Math.random() * hex.length)];
-    }
-    return output;
-}
 
 export default class Project {
     constructor(title, description = null, color = getRandomHexColor()) {
