@@ -1,9 +1,10 @@
 import Todo from "../todo/todo.js";
 import { getRandomHexColor } from "../utils.js";
 
+const DEFAULT_COLOR = "#000";
 
 export default class Project {
-    constructor(title, description = null, color = getRandomHexColor()) {
+    constructor(title, description = null, color = DEFAULT_COLOR) {
         this._title = title;
         this.description = description;
         this.color = color;

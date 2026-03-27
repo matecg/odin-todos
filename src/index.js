@@ -1,22 +1,28 @@
 import ProjectDisplay from "./project/ProjectDisplay.js";
 import AddProject from "./project/AddProject.js";
 import { loadProjects } from "./project/projectLoader.js";
+import Project from "./project/project.js";
 
+const projects = loadProjects();
 const projDialog = AddProject(onAddProject);
 document.body.appendChild(projDialog);
-const addProjectBtn = document.querySelector(".add-proj");
-const projectsContainer = document.querySelector(".projects");
-const projects = loadProjects();
-const projectsDom = ProjectDisplay(projects);
-projectsContainer.appendChild(projectsDom);
-addProjectBtn.addEventListener('click', () => {
+document.querySelector(".add-proj").addEventListener('click', () => {
     projDialog.showModal();
 });
+updateProjectsDisplay();
 
-function onAddProject(data) {
-    for (const [key, value] of data) {
-        console.log(`${key}: ${value}\n`);
+function onAddProject(formData) {
+    const data = {}
+    for (const [key, value] of formData) {
+        data[key] = value
     }
-    console.log("Saving data to local storage...");
+    projects.push(new Project(data.title, data.description, data["proj-color"]));
+    updateProjectsDisplay();
     projDialog.close();
+}
+
+function updateProjectsDisplay() {
+    const projectsContainer = document.querySelector(".projects");
+    projectsContainer.replaceChildren();
+    projectsContainer.appendChild(ProjectDisplay(projects));
 }
