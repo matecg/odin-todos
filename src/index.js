@@ -2,6 +2,7 @@ import ProjectDisplay from "./project/ProjectDisplay.js";
 import AddProject from "./project/AddProject.js";
 import { loadProjects } from "./project/projectLoader.js";
 import Project from "./project/project.js";
+import Todo from "./todo/todo.js";
 
 const projects = loadProjects();
 const projDialog = AddProject(onAddProject);
@@ -26,3 +27,8 @@ function updateProjectsDisplay() {
     projectsContainer.replaceChildren();
     projectsContainer.appendChild(ProjectDisplay(projects));
 }
+
+const todo = new Todo("Do the dishes", new Date(2026, 6), null, 2);
+console.log(todo);
+console.log(todo.toSaveString());
+console.log(Todo.createTodo(todo.toSaveString()));
