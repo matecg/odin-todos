@@ -1,15 +1,13 @@
 import Todo from "../todo/todo.js";
 import { getRandomHexColor } from "../utils.js";
 
-const DEFAULT_COLOR = "#000";
-
 export default class Project {
-    constructor(title, description = null, color = DEFAULT_COLOR) {
+    constructor(title, color, description = null, id = crypto.randomUUID(), createdAt = Date.now()) {
         this._title = title;
         this.description = description;
         this.color = color;
-        this._createdAt = Date.now();
-        this._id = crypto.randomUUID();
+        this._createdAt = createdAt;
+        this._id = id;
         this._todos = [];
     }
 
@@ -57,5 +55,25 @@ export default class Project {
         this._todos[todoIdx].description = description ? description : this._todos[todoIdx].description;
         this._todos[todoIdx].dueDate = dueDate ? dueDate : this._todos[todoIdx].dueDate;
         this._todos[todoIdx].priority = priority ? priority : this._todos[todoIdx].priority;
+    }
+
+    toSaveString() {
+        return JSON.stringify({
+            id: this._id,
+            title: this._title,
+            description: this.description,
+            color: this.color,
+            createdAt: this.createdAt,
+            todos: this.todos.map(td => td.toSaveString())
+        })
+    }
+
+    static createProject(savedProject) {
+        const projObj = JSON.parse(savedProject);
+        projObj.todos = projObj.todos.map(td => Todo.createTodo(td));
+        const {title, description, color, createdAt, id} = projObj;
+        const project = new Project(title, color, description, id, createdAt);
+        projObj.todos.forEach(td => project.addTodo(td));
+        return project;
     }
 }
