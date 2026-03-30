@@ -33,7 +33,8 @@ export default class Project {
     }
 
     addTodo(todo) {
-        if (todo instanceof Todo)
+        if (todo instanceof Todo
+            && !this.todos.includes(proj => proj.id === todo.id))
             this._todos.push(todo);
     }
 
@@ -47,7 +48,7 @@ export default class Project {
         return this._todos.find(td => td.id === id);
     }
 
-    updateTodo(id, {title, description, dueDate, priority}) {
+    updateTodo(id, { title, description, dueDate, priority }) {
         const todoIdx = this._todos.findIndex(td => td.id === id);
         if (todoIdx === -1) return;
 
@@ -71,7 +72,7 @@ export default class Project {
     static createProject(savedProject) {
         const projObj = JSON.parse(savedProject);
         projObj.todos = projObj.todos.map(td => Todo.createTodo(td));
-        const {title, description, color, createdAt, id} = projObj;
+        const { title, description, color, createdAt, id } = projObj;
         const project = new Project(title, color, description, id, createdAt);
         projObj.todos.forEach(td => project.addTodo(td));
         return project;
