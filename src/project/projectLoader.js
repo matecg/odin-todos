@@ -10,7 +10,6 @@ export function loadProjects() {
         projects.push(defaultProj);
         return projects;
     }
-    console.log(savedProjects);
     savedProjects.forEach(project => {
         projects.push(Project.createProject(project));
     });

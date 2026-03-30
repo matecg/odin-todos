@@ -11,6 +11,10 @@ export default class Project {
         this._todos = [];
     }
 
+    get id() {
+        return this._id;
+    }
+
     get title() {
         return this._title;
     }

@@ -15,9 +15,9 @@ export default function AddProject(onAddProject) {
 
     const titleContainer = document.createElement('div');
     const titleLabel = createWithStyle('label', {text: "Title:"});
-    titleLabel.htmlFor = "title"
+    titleLabel.htmlFor = "proj-title"
     const titleInput = document.createElement('input');
-    titleInput.id = "title";
+    titleInput.id = "proj-title";
     titleInput.name = "title";
     titleInput.type = "text";
     titleInput.required = true;
@@ -27,9 +27,9 @@ export default function AddProject(onAddProject) {
     const descriptionContainer = document.createElement('div');
     const descriptionLabel = createWithStyle('label', {text: "Description:"});
     const description = document.createElement('textarea');
-    description.id = "description";
+    description.id = "proj-description";
     description.name = "description";
-    descriptionLabel.htmlFor = "description";
+    descriptionLabel.htmlFor = "proj-description";
     descriptionContainer.appendChild(descriptionLabel);
     descriptionContainer.appendChild(description);
 
