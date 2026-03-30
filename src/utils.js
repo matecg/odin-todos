@@ -13,3 +13,9 @@ export function createWithStyle(htmlTag, {text}) {
         el.textContent = text;
     return el;
 }
+
+export function toHTMLDateString(date) {
+    if (typeof date === 'number') date = new Date(date);
+    if (!(date instanceof Date)) return;
+    return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+}
