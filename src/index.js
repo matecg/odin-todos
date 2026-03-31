@@ -42,7 +42,7 @@ function onAddTodo(formData) {
     const project = projects.find(prj => prj.id === data.projectId);
     
     project.addTodo(
-        new Todo(data.title, data.dueDate, data.description, data.priority));
+        new Todo(data.title, data['due-date'], data.description, data.priority));
     saveProjects(projects);
     updateProjectsDisplay(projects);
 }

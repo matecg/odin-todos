@@ -39,7 +39,9 @@ export default function AddTodo(onAddTodo, projectId) {
     const dueDate = document.createElement('input');
     dueDateLabel.htmlFor = 'due-date';
     dueDate.id = 'due-date';
+    dueDate.name = 'due-date';
     dueDate.type = 'date';
+    dueDate.required = true;
     dueDate.min = toHTMLDateString(Date.now());
     dueDateContainer.appendChild(dueDateLabel);
     dueDateContainer.appendChild(dueDate);
