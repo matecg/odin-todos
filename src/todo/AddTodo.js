@@ -1,4 +1,5 @@
 import { createWithStyle, toHTMLDateString } from "../utils.js";
+import { priorityNames } from "./todo.js";
 
 export default function AddTodo(onAddTodo, projectId) {
     const dialog = document.createElement('dialog');
@@ -43,9 +44,24 @@ export default function AddTodo(onAddTodo, projectId) {
     dueDateContainer.appendChild(dueDateLabel);
     dueDateContainer.appendChild(dueDate);
 
+    const priorityContainer = document.createElement('div');
+    const priorityLabel = createWithStyle('label', {text: 'Priority:'});
+    const prioritySelect = document.createElement('select');
+    priorityLabel.htmlFor = 'priority';
+    prioritySelect.id = 'priority';
+    prioritySelect.name = 'priority';
+    priorityNames.forEach((priority, i) => {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.textContent = priority;
+        prioritySelect.appendChild(opt);
+    })
+    priorityContainer.appendChild(priorityLabel);
+    priorityContainer.appendChild(prioritySelect);
     
     form.appendChild(titleContainer);
     form.appendChild(descriptionContainer);
+    form.appendChild(priorityContainer);
     form.appendChild(dueDateContainer);
 
     form.appendChild(submitBtn);

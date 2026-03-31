@@ -1,4 +1,4 @@
-const priorityNames = ["N/A", "Low", "Moderate", "High", "Urgent"];
+export const priorityNames = ["N/A", "Low", "Moderate", "High", "Urgent"];
 
 export default class Todo {
     constructor(title, dueDate, description = null, priority = 0, createdAt = Date.now(), done = false, id = crypto.randomUUID()) {

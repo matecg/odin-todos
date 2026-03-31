@@ -10,9 +10,8 @@ export default function TodoDisplay(todo, onTodoDone) {
     doneCheckbox.checked = todo.done;
     doneCheckbox.addEventListener('change', () => {
         onTodoDone(todo.id);
-    })
+    });
     container.appendChild(doneCheckbox);
-
-    
+    container.appendChild(createWithStyle('p', {text: `${todo.priority}`}));
     return container;
 }
