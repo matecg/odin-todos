@@ -17,6 +17,12 @@ function initProjects() {
     return projects;
 }
 
+function updateProjectsDisplay(projects) {
+    const projectsContainer = document.querySelector(".projects");
+    projectsContainer.replaceChildren();
+    projectsContainer.appendChild(ProjectDisplay(projects, onAddTodo, onTodoDone));
+}
+
 function onAddProject(formData) {
     const data = {}
     for (const [key, value] of formData) {
@@ -41,9 +47,9 @@ function onAddTodo(formData) {
     updateProjectsDisplay(projects);
 }
 
-function updateProjectsDisplay(projects) {
-    const projectsContainer = document.querySelector(".projects");
-    projectsContainer.replaceChildren();
-    projectsContainer.appendChild(ProjectDisplay(projects, onAddTodo));
+function onTodoDone(todoId) {
+    projects.forEach(prj => prj.todos.forEach(td => {
+        if (td.id === todoId) td.toggleDone();
+    }))
+    saveProjects(projects);
 }
-

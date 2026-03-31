@@ -37,6 +37,10 @@ export default class Todo {
         return this._createdAt;
     }
 
+    get done() {
+        return this._done;
+    }
+
     toggleDone() {
         this._done = !this._done;
     }
