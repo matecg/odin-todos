@@ -11,11 +11,9 @@ document.querySelector(".add-proj").addEventListener('click', () => {
     projDialog.showModal();
 });
 
-// updateProjectsDisplay();
-
 function initProjects() {
     const projects = loadProjects();
-    updateProjectsDisplay(projects, onAddTodo)
+    updateProjectsDisplay(projects);
     return projects;
 }
 
@@ -26,7 +24,7 @@ function onAddProject(formData) {
     }
     projects.push(new Project(data.title, data.description, data["proj-color"]));
     saveProjects(projects);
-    updateProjectsDisplay(projects, onAddTodo);
+    updateProjectsDisplay(projects);
     projDialog.close();
 }
 
@@ -40,10 +38,10 @@ function onAddTodo(formData) {
     project.addTodo(
         new Todo(data.title, data.dueDate, data.description, data.priority));
     saveProjects(projects);
-    updateProjectsDisplay(projects, onAddTodo);
+    updateProjectsDisplay(projects);
 }
 
-function updateProjectsDisplay(projects, onAddTodo) {
+function updateProjectsDisplay(projects) {
     const projectsContainer = document.querySelector(".projects");
     projectsContainer.replaceChildren();
     projectsContainer.appendChild(ProjectDisplay(projects, onAddTodo));

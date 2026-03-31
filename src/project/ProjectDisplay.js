@@ -1,10 +1,9 @@
 import { createWithStyle } from "../utils.js";
-import { TodoDisplay } from "../todo/TodoDisplay.js";
+import  TodoDisplay  from "../todo/TodoDisplay.js";
 import AddTodo from "../todo/AddTodo.js";
 
 export default function ProjectDisplay(projects, onAddTodo) {
     const parent = document.createElement('div');
-    console.log(projects);
     projects.forEach(prj => {
         const div = document.createElement('div');
         const titlePara = createWithStyle('p', {text: prj.title});
