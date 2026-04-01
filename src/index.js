@@ -3,6 +3,8 @@ import AddProject from "./project/AddProject.js";
 import { loadProjects, saveProjects } from "./project/projectLoader.js";
 import Project from "./project/project.js";
 import Todo from "./todo/todo.js";
+import "./reset.css";
+import "./styles.css";
 
 const projects = initProjects();
 const projDialog = AddProject(onAddProject);
@@ -10,6 +12,9 @@ document.body.appendChild(projDialog);
 document.querySelector(".add-proj").addEventListener('click', () => {
     projDialog.showModal();
 });
+
+// Wipe everything
+// saveProjects([]);
 
 function initProjects() {
     const projects = loadProjects();
@@ -28,7 +33,7 @@ function onAddProject(formData) {
     for (const [key, value] of formData) {
         data[key] = value
     }
-    projects.push(new Project(data.title, data.description, data["proj-color"]));
+    projects.push(new Project(data.title, data["proj-color"], data.description));
     saveProjects(projects);
     updateProjectsDisplay(projects);
     projDialog.close();
