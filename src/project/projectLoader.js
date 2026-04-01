@@ -6,7 +6,7 @@ export function loadProjects() {
     const projects = [];
     const savedProjects = JSON.parse(localStorage.getItem("projects"));
     if (!savedProjects || savedProjects.length === 0) {
-        const defaultProj = new Project("default");
+        const defaultProj = new Project("default", "#000");
         projects.push(defaultProj);
         return projects;
     }
